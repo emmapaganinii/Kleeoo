@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Kleeo</title>
+    <link rel="stylesheet" href="style.css">
+
+    <meta name="theme-color" content="#000000">
+
+    <script>
+    if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js');
+    });
+    }
+</script>
+
+</head>
+
+<body>
+    <nav>
+        <div class="logo-container">
+        <img src="download.png" alt="Logo Kleeo" class="navbar-logo-img">
+        <span class="logo-text">Kleeo</span>
+        </div>
+
+        <div class="menu-container">
+            <div class="hamburger">&#9776;</div>
+            <div class="nav-links">
+                <a href="sitodef.html">Home</a> 
+                <a href="#" id="btnOpen">Registrati</a> 
+                <a href="#" id="btnLogin">Login</a>
+                <a href="libreria.html">Libreria</a> 
+                <a href="javascript:void(0)" id="crea-contenuti-link" onclick="toggleMenu()" style="text-decoration: none;">Crea contenuti</a>
+                    <div id="myDropdown" class="dropdown-content">
+                        <input type="file" id="fileInput" style="display:none;" onchange="alert('File selezionato: ' + this.value)" />
+                        <a href="https://docs.google.com" target="_blank">
+                        <span class="icon">📄</span> Crea Documenti
+                        </a> 
+                         <a href="https://canva.com" target="_blank">
+                        <span class="icon">📽️</span> Crea Presentazioni
+                        </a>
+                    </div>
+            </div>
+        </div>
+    </nav>
+   
+    <div id="myRegistrazione" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeReg">&times;</span>
+            <h3 class="modal-title">Crea Account</h3>
+            <form action="/processa_registrazione" method="POST">
+                <input type="text" name="nome" placeholder="Nome" required>
+                <input type="text" name="cognome" placeholder="Cognome" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Invia</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="myLogin" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeLogin">&times;</span>
+            <h3 class="modal-title">Accedi</h3>
+            <form action="/processa_login" method="POST">
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Accedi</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="search-section">
+        <h1>Cerca</h1>
+        <input type="text" id="filtro" class="search-bar" placeholder="Trova appunti..." onkeyup="cerca()">
+    </div>
+
+    <div class="section-title">💡Consigliati per te</div>
+
+    <div class="main-container">
+        <div class="sidebar">
+            <h2>MATERIE</h2>
+            <ul>
+                <li onclick="filtraPerMateria('italiano')">ITALIANO</li>
+                <li onclick="filtraPerMateria('matematica')">MATEMATICA</li>
+                <li onclick="filtraPerMateria('storia')">STORIA</li>
+                <li onclick="filtraPerMateria('inglese')">INGLESE</li>
+                <li onclick="filtraPerMateria('fisica')">FISICA</li>
+                <li onclick="filtraPerMateria('storia dellarte')">STORIA DELL'ARTE</li>
+                <li onclick="filtraPerMateria('motoria')">MOTORIA</li>
+                <li onclick="filtraPerMateria('educazione civica')">EDUCAZIONE CIVICA</li>
+                <li onclick="filtraPerMateria('filosofia')">FILOSOFIA</li>
+                <li onclick="filtraPerMateria('religione')">RELIGIONE</li>
+                <li onclick="filtraPerMateria('scienze')">SCIENZE</li>
+                <li onclick="filtraPerMateria('informatica')">INFORMATICA</li>   
+            </ul>
+        </div>
+            
+        <div class="card-grid">
+            <div class="card" data-materia="inglese">
+                <img src="sitodef_files/immagine restoration (wecompress.com).jpg" alt="Appunti">
+                <a href="sitodef_files/pdf restoration (wecompress.com).pdf">RESTORATION</a>
+                <div class="card-content">
+                    <p>Appunti letteratura inglese</p>
+                <button class="cuore-card" data-id="ing1" data-title="Appunti letteratura inglese">❤</button>
+                </div>
+            </div>
+            <div class="card" data-materia="scienze">
+                <img src="sitodef_files/terremoti immagine.webp" alt="Appunti">
+                <a href="sitodef_files/terremoti pdf.pdf" target="_blank">TERREMOTI</a>
+                <div class="card-content">
+                    <p>Appunti scienze</p>
+                <button class="cuore-card" data-id="sci1" data-title="Appunti scienze">❤</button>
+                </div>
+            </div>
+            <div class="card" data-materia="fisica">
+                <img src="sitodef_files/immagine onde (wecompress.com).png" alt="Appunti">
+                <a href="sitodef_files/pdf onde (wecompress.com).pdf" target="_blank">ONDE</a>
+                <div class="card-content">
+                    <p>Appunti fisica</p>
+                <button class="cuore-card" data-id="fis1" data-title="Appunti fisica">❤</button>
+                </div>
+            </div>
+            <div class="card" data-materia="storia">
+                <img src="sitodef_files/immagine guerre di indipendenza.jpg" alt="Appunti">
+                <a href="sitodef_files/pdf guerre di indipendenza (wecompress.com).pdf" target="_blank">GUERRE DI INDIPENDENZA ITALIANA</a>
+                <div class="card-content">
+                    <p>Appunti storia</p>
+                <button class="cuore-card" data-id="sto1" data-title="Appunti storia">❤</button>
+                </div>
+            </div>
+            <div class="card" data-materia="storia dellarte">
+                <img src="sitodef_files/immagine settecento.webp" alt="Appunti">
+                <a href="sitodef_files/pdf settecento (wecompress.com).pdf" target="_blank">SETTECENTO</a>
+                <div class="card-content">
+                    <p>Appunti storia dell'arte</p>
+                <button class="cuore-card" data-id="sta1" data-title="Appunti storia dell'arte">❤</button>
+                </div>
+            </div>
+            <div class="card" data-materia="italiano">
+                <img src="sitodef_files/foscolo immagine.avif" alt="Appunti">
+                <a href="sitodef_files/foscolo pdf (wecompress.com).pdf" target="_blank">UGO FOSCOLO</a>
+                <div class="card-content">
+                    <p>Appunti letteratura italiana</p>
+                <button class="cuore-card" data-id="ita1" data-title="Appunti letteratura italiana">❤</button>
+                </div>
+            </div>
+            <div class="card" data-materia="matematica">
+                <img src="sitodef_files/logaritmmi immagine (wecompress.com).png" alt="Appunti">
+                <a href="sitodef_files/logaritmi pdf (wecompress.com).pdf" target="_blank">LOGARITMI</a>
+                <div class="card-content">
+                    <p>Appunti matematica</p>
+                <button class="cuore-card" data-id="mat1" data-title="Appunti matematica">❤</button>
+                </div>
+            </div>
+            <div class="card" data-materia="informatica">
+                <img src="sitodef_files/siti web immagine (wecompress.com).jpg" alt="Appunti">
+                <a href="sitodef_files/siti web pdf (wecompress.com).pdf" target="_blank">SITI WEB</a>
+                <div class="card-content">
+                    <p>Appunti informatica</p>
+                <button class="cuore-card" data-id="info1" data-title="Appunti informatica">❤</button>
+                </div>
+            </div>
+            <div class="card" data-materia="motoria">
+                <img src="sitodef_files/ginnastica posturale immagine (wecompress.com).jpg" alt="Appunti">
+                <a href="sitodef_files/ginnastica posturale pdf (wecompress.com).pdf" target="_blank">GINNASTICA POSTURALE</a>
+                <div class="card-content">
+                    <p>Appunti motoria</p>
+                <button class="cuore-card" data-id="mot1" data-title="Appunti motoria">❤</button>
+                </div>
+            </div>
+            <div class="card" data-materia="filosofia">
+                <img src="sitodef_files/kant immagine.jpg" alt="Appunti">
+                <a href="sitodef_files/kant pdf (wecompress.com).pdf" target="_blank">IMMANUEL KANT</a>
+                <div class="card-content">
+                    <p>Appunti filosofia</p>
+                <button class="cuore-card" data-id="fil1" data-title="Appunti filosofia">❤</button>
+                </div>
+            </div>
+            <div class="card" data-materia="religione">
+                <img src="sitodef_files/bioetica immagine.webp" alt="Appunti">
+                <a href="sitodef_files/bioetica pdf (wecompress.com).pdf" target="_blank">BIOETICA</a>
+                <div class="card-content">
+                    <p>Appunti religione</p>
+                <button class="cuore-card" data-id="rel1" data-title="Appunti religione">❤</button>
+                </div>
+            </div>
+            <div class="card" data-materia="educazione civica">
+                <img src="sitodef_files/costituzione immagine (wecompress.com).jpg" alt="Appunti">
+                <a href="sitodef_files/costituzione pdf (wecompress.com).pdf" target="_blank">COSTITUZIONE</a>
+                <div class="card-content">
+                    <p>Appunti educazione civica</p>
+                    <button class="cuore-card" data-id="edu1" data-title="Appunti educazione civica">❤</button>
+                </div>
+            </div>
+            <div class="card" data-materia="scienze">
+                <img src="sitodef_files/vulcani immagine.jpg" alt="Appunti">
+                <a href="sitodef_files/vulcani.pdf (wecompress.com).pdf" target="_blank">VULCANI</a>
+                <div class="card-content">
+                    <p>Appunti scienze</p>
+                    <button class="cuore-card" data-id="sci3" data-title="Appunti scienze">❤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+        
+    <script>
+        function cerca(){
+            let input= document.getElementById('filtro').value.toLowerCase();
+            let cards= document.getElementsByClassName('card');
+
+            for(let i= 0; i < cards.length; i++){
+                let titolo= cards[i].innerText.toLowerCase();
+                cards[i].style.display= titolo.includes(input)? "block" : "none";
+            }
+        }
+
+        function filtraPerMateria(materia){
+            let cards= document.getElementsByClassName('card');
+            for(let i= 0; i < cards.length; i++){
+                let cat= cards[i].getAttribute('data-materia');
+                cards[i].style.display= (cat === materia)? "block" : "none";
+            }
+        }
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Modale Registrazione
+            const modalReg = document.getElementById("myRegistrazione");
+            const btnReg = document.getElementById("btnOpen"); 
+            const spanReg = document.getElementById("closeReg");     
+
+            // Modale Login
+            const modalLogin = document.getElementById("myLogin");
+            const btnLogin = document.getElementById("btnLogin");
+            const spanLogin = document.getElementById("closeLogin");
+
+            // 1. APRI I MODALI
+            if (btnReg) {
+                btnReg.onclick = (e) => {
+                    e.preventDefault(); // Evita che la pagina salti all'inizio
+                    modalReg.style.display = "block";
+                };
+            }
+            if (btnLogin) {
+                btnLogin.onclick = (e) => {
+                    e.preventDefault();
+                    modalLogin.style.display = "block";
+                };
+            }
+
+            // 2. CHIUDI CON LA X
+            if (spanReg) {
+                spanReg.onclick = () => {
+                    modalReg.style.display = "none";
+                };
+            }
+            if (spanLogin) {
+                spanLogin.onclick = () => {
+                    modalLogin.style.display = "none";
+                };
+            }
+
+            // 3. CHIUDI CLICCANDO FUORI DAI MODALI
+            window.onclick = (event) => {
+                if (event.target === modalReg) {
+                    modalReg.style.display = "none";
+                }
+                if (event.target === modalLogin) {
+                    modalLogin.style.display = "none";
+                }
+            };
+        });
+    </script>
+
+<!-- Elfsight AI Chatbot | Untitled AI Chatbot -->
+<script src="https://elfsightcdn.com/platform.js" async></script>
+<div class="elfsight-app-3b67af71-cb53-4b37-8d6f-cb40ea24e789" data-elfsight-app-lazy></div>
+
+<script>
+    // Funzione per mostrare/nascondere il menu
+    function toggleMenu() {
+        document.getElementById("myDropdown").classList.toggle("show");
+    }
+
+        // Chiude il menu se l'utente clicca fuori dal bottone
+        window.onclick = function(event) {
+            if (!event.target.matches('.dropbtn')) {
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+</script>
+
+<script>
+document.querySelectorAll('.cuore-card').forEach(btn => {
+    const id = btn.getAttribute('data-id');
+    let libreria = JSON.parse(localStorage.getItem('myLibrary')) || [];
+
+    if (libreria.some(item => item.id === id)) btn.classList.add('attivo');
+
+    btn.addEventListener('click', function() {
+        const title = this.getAttribute('data-title');
+        const card = this.closest('.card');
+        const img = card.querySelector('img') ? card.querySelector('img').getAttribute('src') : '';
+        const link = card.querySelector('a') ? card.querySelector('a').getAttribute('href') : '';
+        
+        libreria = JSON.parse(localStorage.getItem('myLibrary')) || [];
+
+        if (!libreria.some(item => item.id === id)) {
+            libreria.push({ id, title, img, link });
+            this.classList.add('attivo');
+        } else {
+            libreria = libreria.filter(item => item.id !== id);
+            this.classList.remove('attivo');
+        }
+        localStorage.setItem('myLibrary', JSON.stringify(libreria));
+    });
+});
+</script>
+
+</body>
+</html>

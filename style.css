@@ -1,0 +1,367 @@
+:root {
+    --primary: #126471;
+    --primary-hover: #41bbbb;
+    --bg-body: rgb(203, 240, 240);
+    --bg-card: #ffffff;
+    --sidebar-bg: #428687;
+    --text-dark: #191515;
+    --text-light: #ffffff;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+nav {
+    background: var(--primary);
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-container {
+  display: flex;         /* Allinea immagine e testo sulla stessa riga */
+  align-items: center;   /* Centra verticalmente */
+  gap: 10px;             /* Crea spazio tra l'immagine e la parola Kleeo */
+  cursor: pointer;
+}
+
+.navbar-logo-img {
+  width: 70px;           /* Regola la larghezza in base alle tue esigenze */
+  height: auto;          /* Mantiene le proporzioni */
+  border-radius: 4px;    /* Opzionale: arrotonda leggermente i bordi */
+}
+
+.logo-text {
+  font-weight: bold;
+  font-size: 24px;       /* Regola per matchare il tuo stile attuale */
+  color: white;          /* Il colore che hai scelto per la navbar */
+}
+
+
+.nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 10px 15px;
+    margin-left: 10px;
+    border-radius: var(--radius);
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    background: var(--primary-hover);
+}
+
+.menu-checkbox, .hamburger{
+    display: none;
+}
+
+/* Stili per le Modali (Login e Registrazione) */
+.modal {
+    display: none; /* Nascosto di default */
+    position: fixed;
+    z-index: 9999;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6); 
+    backdrop-filter: blur(3px); /* Effetto sfocatura moderno per lo sfondo */
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 25px 20px 30px;
+    border-radius: var(--radius);
+    width: 320px;
+    font-family: Arial, sans-serif;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+.modal-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+.close {
+    position: absolute; 
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #666;
+    z-index: 9999; 
+    cursor: pointer; 
+    transition: 0.2s;
+}
+
+.close:hover {
+    color: #d9534f;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--primary);
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--primary-hover);
+}
+
+.search-section {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.search-bar {
+    width: 100%;
+    max-width: 500px;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: none;
+    box-shadow: var(--shadow);
+    margin-top: 15px;
+    outline: none;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-left: 5%;
+    margin-bottom: 20px;
+}
+
+.main-container {
+    display: flex;
+    gap: 30px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+    align-items: flex-start;
+}
+
+.sidebar {
+    flex: 0 0 250px;
+    background: var(--sidebar-bg);
+    padding: 25px;
+    border-radius: var(--radius);
+    color: white;
+}
+
+.sidebar h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+    padding-bottom: 10px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    padding: 10px 0;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: 0.2s;
+}
+
+.sidebar ul li:hover {
+    padding-left: 8px;
+    color: #ffd700;
+}
+
+.card-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.cuore-card {
+    background: none !important;
+    border: none !important;
+    cursor: pointer;
+    font-size: 24px;
+    color: rgb(183, 183, 183); /* O il colore che preferisci */
+    transition: color 0.3s;
+  }
+
+.cuore-card.attivo {
+    color: red !important;
+}
+/* Contenitore della tendina */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 120%; /* Distacco dal link */
+    right: 0;
+    min-width: 260px; /* Più larga come nell'immagine */
+    background-color: #ffffff;
+    border-radius: 12px; /* Angoli molto arrotondati */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); /* Ombra più realistica */
+    z-index: 1000;
+    padding: 8px 0;
+    border: none; /* Rimuoviamo il bordo netto */
+}
+
+/* Stile delle singole voci */
+.dropdown-content a {
+    color: #3c4043; /* Grigio scuro Google */
+    padding: 12px 20px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 15px;
+    transition: background-color 0.2s;
+}
+
+/* Effetto al passaggio del mouse */
+.dropdown-content a:hover {
+    background-color: #f8f9fa; /* Grigio chiarissimo */
+}
+
+/* Spazio per l'icona */
+.icon {
+    margin-right: 15px;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px; /* Allinea perfettamente il testo */
+}
+
+/* Classe che attiva la visualizzazione */
+.show {
+    display: block !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.show {
+    display: block !important;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.footer {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    margin-top: 50px;
+    border-top: 1px solid #ddd;
+}
+
+@media (max-width: 850px) {
+    .main-container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        flex: none;
+    }
+}
+
+@media screen and (max-width: 850px) {
+    .hamburger {
+        display: block;
+        font-size: 30px;
+        color: white;
+        cursor: pointer;
+        padding: 10px;
+    }
+
+    .nav-links {
+        display: none; 
+        position: absolute;
+        top: 100%; 
+        right: 0;
+        background-color: #126471;
+        width: 200px; 
+        flex-direction: column;
+        box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .menu-container:hover .nav-links {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 15px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+}

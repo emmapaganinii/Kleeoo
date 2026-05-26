@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libreria - Kleeo</title>
+    <style>
+        :root {
+            --primary: #126471;
+            --primary-hover: #41bbbb;
+            --bg-body: rgb(203, 240, 240);
+            --bg-card: #ffffff;
+            --sidebar-bg: #428687;
+            --text-dark: #191515;
+            --text-light: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        nav {
+            background: var(--primary);
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .navbar-logo-img {
+            width: 70px;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        .logo-text {
+            font-weight: bold;
+            font-size: 24px;
+            color: white;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 10px 15px;
+            margin-left: 10px;
+            border-radius: var(--radius);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { background: var(--primary-hover); }
+
+        .section-title {
+            margin-top: 30px;
+            margin-left: 5%;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px 5%;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .card-content { padding: 15px; }
+
+        .card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .btn-rimuovi {
+            display: block;
+            margin: 10px auto 0;
+            color: #d9534f;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: underline;
+            padding: 5px;
+        }
+
+        .btn-rimuovi:hover {
+            color: #c9302c;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-container">
+            <!-- PERCORSO RELATIVO corretto: il file download.png deve essere nella stessa cartella di libreria.html -->
+            <img src="download.png" alt="Logo Kleeo" class="navbar-logo-img">
+            <span class="logo-text">Kleeo</span>
+        </div>
+        <div class="nav-links">
+            <a href="sitodef.html">Home</a>
+            <a href="libreria.html">Libreria</a>
+        </div>
+    </nav>
+
+    <h2 class="section-title">📚 I tuoi contenuti salvati</h2>
+
+    <div class="card-grid" id="libreria-container"></div>
+
+    <script>
+        function caricaLibreria() {
+            const container = document.getElementById('libreria-container');
+            const salvati = JSON.parse(localStorage.getItem('myLibrary')) || [];
+
+            if (salvati.length === 0) {
+                container.innerHTML = "<p style='grid-column: 1/-1; text-align: center; font-size: 1.2rem;'>💔 La tua libreria è vuota. Clicca sul cuore nella home per salvare degli appunti.</p>";
+                return;
+            }
+
+            container.innerHTML = salvati.map(item => `
+                <div class="card">
+                    <img src="${item.img}" alt="${item.title}" onerror="this.style.display='none'">
+                    <div class="card-content">
+                        <h3>${escapeHtml(item.title)}</h3>
+                        <a href="${item.link}" target="_blank">Apri</a>
+                        <button class="btn-rimuovi" data-id="${item.id}">Rimuovi</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Attacca gli eventi di rimozione in modo dinamico (meglio di onclick nell'html)
+            document.querySelectorAll('.btn-rimuovi').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    rimuoviDaLibreria(id);
+                });
+            });
+        }
+
+        function rimuoviDaLibreria(id) {
+            let libreria = JSON.parse(localStorage.getItem('myLibrary')) || [];
+            libreria = libreria.filter(item => item.id !== id);
+            localStorage.setItem('myLibrary', JSON.stringify(libreria));
+            caricaLibreria();  // Ricarica la vista
+        }
+
+        // Funzione di sicurezza per evitare XSS (titoli con caratteri speciali)
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        window.onload = caricaLibreria;
+    </script>
+</body>
+</html>
